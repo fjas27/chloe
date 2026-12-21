@@ -9,24 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fff5f8;
-      --bg-soft: #ffeaf1;
-      --card: #ffffff;
-      --pink: #f497b6;
-      --pink-dark: #d96b90;
-      --pink-deep: #9c3d5d;
-      --gold: #d9a760;
-      --text: #4a2e38;
-      --muted: #8a6673;
-      --border: #f7d6e2;
-      --ok: #2e8b57;
-      --ok-bg: #e8f7ef;
-      --warn: #b7791f;
-      --warn-bg: #fef6e4;
-      --err: #c53030;
-      --err-bg: #fff0f0;
-      --shadow: 0 10px 28px rgba(217, 107, 144, 0.14);
-      --radius: 20px;
+      --bg: #fff6f9;
+      --bg-grad: radial-gradient(circle at 10% 0%, #ffe0ec 0%, transparent 45%), radial-gradient(circle at 92% 8%, #fce8f2 0%, transparent 48%), #fff6f9;
+      --card: rgba(255, 255, 255, 0.92);
+      --pink: #f48fb1;
+      --pink-dark: #d85c8a;
+      --pink-deep: #8f2d52;
+      --rose-soft: #ffe8f0;
+      --text: #442834;
+      --muted: #876372;
+      --border: #f5d1e0;
+      --ok: #1f7a4c;
+      --ok-bg: #e4f6ec;
+      --warn: #b36b00;
+      --warn-bg: #fff3d6;
+      --err: #b8293d;
+      --err-bg: #ffe6eb;
+      --shadow: 0 12px 32px rgba(143, 45, 82, 0.09);
+      --shadow-lg: 0 22px 50px rgba(143, 45, 82, 0.18);
+      --radius: 22px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -34,96 +35,76 @@
     body {
       margin: 0;
       font-family: "Quicksand", sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, #ffe1ec 0%, transparent 40%),
-        radial-gradient(circle at 90% 10%, #fff0f5 0%, transparent 45%),
-        var(--bg);
+      background: var(--bg-grad);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 102px;
       line-height: 1.45;
     }
 
-    h1, h2, h3, .display {
-      font-family: "Fredoka", sans-serif;
-      margin: 0;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
+    h1, h2, h3, .display { font-family: "Fredoka", sans-serif; margin: 0; }
+    .container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 14px; }
 
     /* Header */
     .hero {
-      text-align: center;
-      padding: 24px 16px 18px;
-      background: linear-gradient(160deg, #ffdbe7 0%, #fff1f6 100%);
-      border-bottom-left-radius: 30px;
-      border-bottom-right-radius: 30px;
+      background: linear-gradient(145deg, #ffd6e6 0%, #ffeef4 55%, #fff9fb 100%);
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      padding: 26px 14px 22px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
     }
-
+    .hero::after {
+      content: "✿";
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 3.2rem;
+      color: rgba(216, 92, 138, 0.14);
+      pointer-events: none;
+    }
     .hero-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
       color: var(--pink-deep);
-      font-weight: 700;
-      font-size: 0.78rem;
       padding: 6px 14px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
       margin-bottom: 10px;
-      border: 1px solid var(--border);
     }
-
-    .hero h1 {
-      font-size: 2rem;
-      color: var(--pink-deep);
-      letter-spacing: -0.01em;
-    }
-
-    .hero p {
-      margin: 8px auto 0;
-      max-width: 440px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .hero h1 { font-size: clamp(1.85rem, 6vw, 2.5rem); color: var(--pink-deep); }
+    .hero p { margin: 8px 0 0; color: var(--muted); font-weight: 600; font-size: 0.94rem; max-width: 540px; }
 
     .dates-strip {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       margin-top: 14px;
     }
-
     .date-pill {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 10px;
+      border-radius: 16px;
+      padding: 10px 12px;
       font-size: 0.78rem;
     }
-
-    .date-pill strong {
-      display: block;
-      color: var(--pink-deep);
-      font-size: 0.92rem;
-      font-family: "Fredoka", sans-serif;
-    }
+    .date-pill strong { display: block; color: var(--pink-deep); font-size: 0.98rem; font-family: "Fredoka", sans-serif; }
 
     /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
       padding: 6px;
-      border-radius: 18px;
+      border-radius: 20px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       margin-bottom: 16px;
@@ -131,435 +112,261 @@
       top: 8px;
       z-index: 30;
     }
-
     .tab-btn {
       border: none;
       background: transparent;
       color: var(--muted);
       font-family: "Quicksand", sans-serif;
       font-weight: 700;
-      font-size: 0.76rem;
-      padding: 9px 4px;
-      border-radius: 12px;
+      font-size: 0.78rem;
+      padding: 10px 4px;
+      border-radius: 14px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
-
     .tab-btn.active {
       background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(217, 107, 144, 0.3);
+      box-shadow: 0 6px 16px rgba(216, 92, 138, 0.32);
+      transform: translateY(-1px);
     }
 
-    /* Cards */
+    /* Cards & Alerts */
     .card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-
     .notice-bar {
       background: var(--warn-bg);
-      border: 1px solid #f6dfa8;
+      border: 1px solid #f4d28a;
       color: var(--warn);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.83rem;
       font-weight: 700;
       margin-bottom: 12px;
     }
-
     .brand-tip {
-      background: var(--bg-soft);
-      border: 1px dashed var(--pink);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      background: linear-gradient(90deg, #ffeef4 0%, #fff7fa 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
       color: var(--pink-deep);
       font-weight: 700;
       text-align: center;
       margin-bottom: 12px;
     }
 
-    /* Tier Filter / Legend */
+    /* Tiers com fotos reais */
     .tiers-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
     }
-
     .tier-card {
-      background: #fff9fb;
+      background: #fff;
       border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
+      border-radius: 18px;
+      padding: 8px;
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
+    .tier-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .tier-card.active {
       border-color: var(--pink-dark);
-      background: #ffeef4;
-      transform: translateY(-1px);
+      background: #fff2f7;
+      box-shadow: 0 8px 20px rgba(216, 92, 138, 0.18);
     }
-
-    .tier-art {
-      width: 44px;
-      height: 44px;
+    .tier-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
       flex-shrink: 0;
-      border-radius: 12px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       border: 1px solid var(--border);
+      background: var(--rose-soft);
     }
+    .tier-info { font-size: 0.72rem; line-height: 1.25; }
+    .tier-info strong { display: block; font-size: 0.82rem; color: var(--pink-deep); }
 
-    .tier-info {
-      font-size: 0.72rem;
-      line-height: 1.25;
-    }
-
-    .tier-info strong {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--pink-deep);
-    }
-
-    /* Legend */
+    /* Legenda pública (apenas 3 estados) */
     .legend {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 12px;
     }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 5px; display: inline-block; }
 
-    .legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    /* Numbers Grid */
+    /* Grade de números */
     .numbers-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-
-    @media (min-width: 520px) {
-      .numbers-grid {
-        grid-template-columns: repeat(8, 1fr);
-      }
-    }
+    @media (min-width: 560px) { .numbers-grid { grid-template-columns: repeat(6, 1fr); } }
 
     .num-btn {
       border: 1.5px solid var(--border);
       background: #fff;
-      border-radius: 14px;
-      padding: 8px 4px;
+      border-radius: 16px;
+      padding: 6px 5px 8px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transition: transform 0.1s ease, background 0.15s ease;
+      gap: 4px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
+    .num-btn:hover:not(.unavailable) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(216, 92, 138, 0.15); }
+    .num-btn:active:not(.unavailable) { transform: scale(0.95); }
 
-    .num-btn:active { transform: scale(0.95); }
-
-    .num-btn .n {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1;
+    .num-thumb {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(244, 143, 177, 0.25);
     }
-
-    .num-btn .sub {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .num-btn .n { font-family: "Fredoka", sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--pink-deep); line-height: 1; }
+    .num-btn .sub { font-size: 0.62rem; font-weight: 700; color: var(--muted); }
 
     .num-btn.selected {
-      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
+      background: linear-gradient(145deg, var(--pink) 0%, var(--pink-dark) 100%);
       border-color: var(--pink-dark);
+      box-shadow: 0 8px 18px rgba(216, 92, 138, 0.3);
     }
     .num-btn.selected .n, .num-btn.selected .sub { color: #fff; }
 
-    .num-btn.reserved {
-      background: var(--warn-bg);
-      border-color: #f2d18c;
-      opacity: 0.78;
+    .num-btn.unavailable {
+      background: #f5eff2;
+      border-color: #e6d7de;
+      opacity: 0.55;
       cursor: not-allowed;
     }
-    .num-btn.reserved .n { color: var(--warn); }
+    .num-btn.unavailable .num-thumb { filter: grayscale(0.85); }
+    .num-btn.unavailable .n { color: #9c8690; }
 
-    .num-btn.paid {
-      background: var(--ok-bg);
-      border-color: #9dd4b5;
-      opacity: 0.85;
-      cursor: not-allowed;
-    }
-    .num-btn.paid .n { color: var(--ok); }
-
-    /* Sticky Bottom Bar */
+    /* Barra fixa */
     .cart-bar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      box-shadow: 0 -8px 24px rgba(156, 61, 93, 0.12);
+      box-shadow: 0 -10px 28px rgba(143, 45, 82, 0.14);
       z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
+    .cart-bar .info { font-size: 0.85rem; font-weight: 700; }
+    .cart-bar .info strong { color: var(--pink-deep); font-family: "Fredoka", sans-serif; font-size: 1rem; }
 
-    .cart-bar .info {
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-    .cart-bar .info strong { color: var(--pink-deep); font-family: "Fredoka", sans-serif; }
-
-    /* Buttons */
+    /* Botões & Inputs */
     .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-family: "Fredoka", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      border: none; border-radius: 999px; padding: 11px 18px;
+      font-family: "Fredoka", sans-serif; font-size: 0.92rem; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(217, 107, 144, 0.3);
-    }
-    .btn-soft {
-      background: var(--bg-soft);
-      color: var(--pink-deep);
-      border: 1px solid var(--border);
-    }
-    .btn-ok {
-      background: var(--ok);
-      color: #fff;
-    }
-    .btn-wa {
-      background: #25d366;
-      color: #fff;
-    }
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.78rem;
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%); color: #fff; box-shadow: 0 8px 18px rgba(216, 92, 138, 0.28); }
+    .btn-soft { background: var(--rose-soft); color: var(--pink-deep); border: 1px solid var(--border); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-wa { background: #22c55e; color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
     .btn-block { width: 100%; }
 
-    /* Forms */
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--pink-deep);
-      margin: 10px 0 4px;
-    }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--pink-deep); margin: 10px 0 4px; }
     input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      font-family: "Quicksand", sans-serif;
-      font-size: 0.94rem;
-      font-weight: 600;
-      background: #fff9fb;
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 11px 13px; border-radius: 14px;
+      border: 1.5px solid var(--border); font-family: "Quicksand", sans-serif;
+      font-size: 0.95rem; font-weight: 700; background: #fff9fb; color: var(--text); outline: none;
     }
-    input:focus, select:focus {
-      border-color: var(--pink-dark);
-      background: #fff;
-    }
+    input:focus, select:focus { border-color: var(--pink-dark); background: #fff; }
 
-    /* Modals */
+    /* Modais */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(74, 46, 56, 0.55);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(68, 40, 52, 0.56);
+      backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 100;
     }
     .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 26px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      background: #fff; width: 100%; max-width: 470px; max-height: 90vh; overflow-y: auto;
+      border-radius: 26px; padding: 20px; box-shadow: var(--shadow-lg);
     }
-
-    .summary-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      background: #fff8fa;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
-    }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
     .choice-btn {
-      border: 2px solid var(--border);
-      background: #fff9fb;
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--text);
+      border: 2px solid var(--border); background: #fff9fb; border-radius: 16px;
+      padding: 14px 10px; text-align: center; cursor: pointer; font-weight: 700; font-size: 0.86rem;
     }
-    .choice-btn.active {
-      border-color: var(--pink-dark);
-      background: #ffeef4;
-      color: var(--pink-deep);
-    }
+    .choice-btn.active { border-color: var(--pink-dark); background: #ffeef4; color: var(--pink-deep); }
 
     .pix-box {
-      background: #fff8fa;
-      border: 2px dashed var(--pink);
-      border-radius: 18px;
-      padding: 14px;
-      text-align: center;
-      margin: 12px 0;
+      background: linear-gradient(180deg, #fff5f9 0%, #fff 100%);
+      border: 2px dashed var(--pink); border-radius: 18px; padding: 14px; text-align: center; margin: 12px 0;
+    }
+    .pix-total-highlight {
+      font-family: "Fredoka", sans-serif; font-size: 1.55rem; color: var(--pink-deep); margin: 4px 0 10px;
     }
 
     /* Sorteio */
     .draw-stage {
-      background: linear-gradient(155deg, #ffdbe7 0%, #fff6f9 100%);
-      border: 2px solid var(--pink);
-      border-radius: 24px;
-      padding: 28px 16px;
-      text-align: center;
-      margin-bottom: 14px;
+      background: linear-gradient(150deg, #ffd6e6 0%, #fff5f9 100%);
+      border: 2px solid var(--pink); border-radius: 26px; padding: 28px 16px; text-align: center;
+      margin-bottom: 14px; box-shadow: var(--shadow);
     }
     .draw-number {
-      font-family: "Fredoka", sans-serif;
-      font-size: 4rem;
-      font-weight: 700;
-      color: var(--pink-deep);
-      line-height: 1.05;
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.1s ease;
+      font-family: "Fredoka", sans-serif; font-size: 4.1rem; font-weight: 700; color: var(--pink-deep);
+      min-height: 78px; display: flex; align-items: center; justify-content: center;
     }
-    .draw-number.spinning {
-      animation: pulseNum 0.18s infinite alternate;
-    }
-    @keyframes pulseNum {
-      from { transform: scale(0.94); opacity: 0.7; }
-      to { transform: scale(1.06); opacity: 1; }
-    }
+    .draw-number.spinning { animation: pulseDraw 0.16s infinite alternate; }
+    @keyframes pulseDraw { from { transform: scale(0.92); opacity: 0.65; } to { transform: scale(1.08); opacity: 1; } }
 
-    .paid-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid #a8d9bc;
-    }
+    .paid-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { padding: 5px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--ok-bg); color: var(--ok); border: 1px solid #a7d9bc; }
 
-    /* Admin list */
-    .adm-card {
-      background: #fff9fb;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .status-tag {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-    .status-pago { background: var(--ok-bg); color: var(--ok); }
-    .status-pendente { background: var(--warn-bg); color: var(--warn); }
+    /* ADM Metrics & Cards */
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .metric-box { background: #fff8fb; border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .metric-box small { display: block; color: var(--muted); font-weight: 700; font-size: 0.74rem; }
+    .metric-box strong { font-family: "Fredoka", sans-serif; font-size: 1.35rem; color: var(--pink-deep); }
+
+    .combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .combo-pill { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; font-size: 0.78rem; font-weight: 700; }
+
+    .adm-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(143, 45, 82, 0.05); }
+    .status-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .status-ok { background: var(--ok-bg); color: var(--ok); }
+    .status-warn { background: var(--warn-bg); color: var(--warn); }
+    .status-err { background: var(--err-bg); color: var(--err); }
 
     .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--pink-deep);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      z-index: 200;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-      text-align: center;
-      max-width: 90vw;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--pink-deep); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; z-index: 200; max-width: 92vw; text-align: center;
+      box-shadow: var(--shadow-lg);
     }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -569,22 +376,16 @@
     <div class="container">
       <div class="hero-badge">🎀 Chá de Bebê da Chloe</div>
       <h1>Rifa Solidária da Chloe</h1>
-      <p>Escolha seus números e concorra a um <strong>prêmio de R$ 150,00</strong>! Você pode presentear com o produto da categoria ou o valor equivalente no Pix.</p>
+      <p>Escolha seus números e concorra ao prêmio de <strong>R$ 150,00</strong>. Você pode entregar o kit sugerido ou fazer um Pix no valor equivalente.</p>
       <div class="dates-strip">
-        <div class="date-pill">
-          <span>Data do Sorteio</span>
-          <strong>05/02/2027</strong>
-        </div>
-        <div class="date-pill">
-          <span>Pagamento / Entrega até</span>
-          <strong>29/01/2027</strong>
-        </div>
+        <div class="date-pill"><span>Data do Sorteio</span><strong>05/02/2027</strong></div>
+        <div class="date-pill"><span>Pagamento / Entrega até</span><strong>29/01/2027</strong></div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <nav class="tabs" aria-label="Navegação">
+    <nav class="tabs">
       <button class="tab-btn active" onclick="trocarAba('numeros', this)">🎟️ Números</button>
       <button class="tab-btn" onclick="trocarAba('consulta', this)">🔍 Consultar</button>
       <button class="tab-btn" onclick="trocarAba('sorteio', this)">🎲 Sorteio</button>
@@ -594,12 +395,9 @@
     <!-- ABA 1: ESCOLHER NÚMEROS -->
     <section id="aba-numeros">
       <div class="notice-bar">
-        ⏰ Importante: pagamentos via Pix ou entrega dos produtos devem ser feitos até <strong>29/01/2027</strong>. Somente números confirmados participam do sorteio em <strong>05/02/2027</strong>.
+        ⏰ Pagamentos via Pix ou entrega dos produtos devem ocorrer até <strong>29/01/2027</strong>. Sorteio em <strong>05/02/2027</strong>.
       </div>
-
-      <div class="brand-tip">
-        💗 Preferência de fraldas: <strong>Pampers, Babysec ou Huggies</strong>
-      </div>
+      <div class="brand-tip">💗 Preferência de fraldas: <strong>Pampers, Babysec ou Huggies</strong></div>
 
       <div class="tiers-grid" id="tiersGrid"></div>
 
@@ -607,22 +405,21 @@
         <div class="legend">
           <span><i class="dot" style="background:#fff;border:1.5px solid var(--border);"></i> Disponível</span>
           <span><i class="dot" style="background:var(--pink);"></i> Selecionado</span>
-          <span><i class="dot" style="background:#f6dfa8;"></i> Reservado</span>
-          <span><i class="dot" style="background:#9dd4b5;"></i> Pago</span>
+          <span><i class="dot" style="background:#e6d7de;"></i> Indisponível</span>
         </div>
         <div id="numbersGrid" class="numbers-grid"></div>
       </div>
     </section>
 
-    <!-- ABA 2: CONSULTAR / ALTERAR NÚMEROS -->
+    <!-- ABA 2: CONSULTAR / ALTERAR / ANEXAR COMPROVANTE -->
     <section id="aba-consulta" class="hidden">
       <div class="card">
         <h2>Consultar meus números</h2>
-        <p style="font-size:0.86rem;color:var(--muted);margin:6px 0 12px;">
-          Digite o mesmo WhatsApp informado na compra para ver seus números ou trocar por outro número disponível.
+        <p style="font-size:0.86rem;color:var(--muted);margin:6px 0 10px;">
+          Informe seu WhatsApp com DDD para ver seus números, trocar por algum disponível ou anexar o comprovante Pix.
         </p>
-        <label for="consultaPhone">Seu número de WhatsApp</label>
-        <input id="consultaPhone" type="tel" placeholder="(21) 99999-9999" />
+        <label for="consultaPhone">WhatsApp (com DDD)</label>
+        <input id="consultaPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="(21) 99999-9999" oninput="mascararTelefoneInput(this)" />
         <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="consultarPorTelefone()">Buscar meus números</button>
       </div>
       <div id="consultaResultado"></div>
@@ -631,10 +428,10 @@
     <!-- ABA 3: SORTEIO -->
     <section id="aba-sorteio" class="hidden">
       <div class="draw-stage">
-        <div style="font-size:0.85rem;font-weight:700;color:var(--pink-deep);margin-bottom:6px;">🎉 Grande Sorteio — Prêmio R$ 150,00</div>
+        <div style="font-size:0.86rem;font-weight:700;color:var(--pink-deep);">🎉 Sorteio Oficial — Prêmio R$ 150,00</div>
         <div id="drawNumber" class="draw-number">🎀</div>
-        <div id="drawWinnerInfo" style="font-size:0.95rem;font-weight:700;color:var(--text);min-height:24px;margin-bottom:14px;">
-          Pronto para sortear entre os números pagos!
+        <div id="drawWinnerInfo" style="font-size:0.95rem;font-weight:700;min-height:24px;margin-bottom:14px;">
+          Participam apenas números com Pix pago ou produto entregue.
         </div>
         <button id="btnSortear" class="btn btn-primary" onclick="realizarSorteio()" style="padding:14px 28px;font-size:1.05rem;">
           ✨ Sortear agora (10s)
@@ -642,19 +439,15 @@
       </div>
 
       <div class="card">
-        <h3>Números pagos aptos para o sorteio (<span id="qtdPagos">0</span>)</h3>
-        <p style="font-size:0.8rem;color:var(--muted);margin:4px 0 8px;">Apenas números com status <strong>pago / entregue</strong> aparecem aqui.</p>
+        <h3>Números aptos para o sorteio (<span id="qtdPagos">0</span>)</h3>
         <div id="paidChips" class="paid-chips"></div>
       </div>
     </section>
 
-    <!-- ABA 4: PAINEL DOS PAIS (ADM) -->
+    <!-- ABA 4: PAINEL ADM -->
     <section id="aba-adm" class="hidden">
       <div id="admLoginCard" class="card">
         <h2>Acesso dos Pais (ADM)</h2>
-        <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 12px;">
-          Entre para confirmar pagamentos/entregas, ver comprovantes anexados e chamar participantes no WhatsApp.
-        </p>
         <label for="admUser">Usuário</label>
         <input id="admUser" type="text" placeholder="admin" />
         <label for="admPass">Senha</label>
@@ -663,64 +456,63 @@
       </div>
 
       <div id="admPanel" class="hidden">
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div>
-            <h3>Painel da Rifa da Chloe</h3>
-            <div id="admStats" style="font-size:0.8rem;color:var(--muted);font-weight:700;"></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <h3>Resumo da Rifa da Chloe</h3>
+            <button class="btn btn-soft btn-sm" onclick="logoutAdm()">Sair</button>
           </div>
-          <button class="btn btn-soft btn-sm" onclick="logoutAdm()">Sair</button>
+          <div class="metrics-grid">
+            <div class="metric-box"><small>Total recebido em Pix</small><strong id="admTotalPix">R$ 0,00</strong></div>
+            <div class="metric-box"><small>Números aptos ao sorteio</small><strong id="admAptos">0</strong></div>
+          </div>
+          <div class="combo-grid" id="admCombos"></div>
         </div>
         <div id="admLista"></div>
       </div>
     </section>
   </main>
 
-  <!-- BARRA FIXA DE SELEÇÃO -->
+  <!-- BARRA FIXA -->
   <div id="cartBar" class="cart-bar hidden">
     <div class="info">
       <strong id="cartCount">0 números</strong> selecionados<br>
-      <span id="cartTotal" style="color:var(--muted);">Total Pix: R$ 0,00</span>
+      <span id="cartTotal" style="color:var(--muted);">Equivalente Pix: R$ 0,00</span>
     </div>
     <button class="btn btn-primary" onclick="abrirModalCompra()">Adquirir números</button>
   </div>
 
-  <!-- MODAL DE AQUISIÇÃO -->
+  <!-- MODAL COMPRA -->
   <div id="modalCompra" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalCompra()">
     <div class="modal-card">
       <h2 style="color:var(--pink-deep);">Finalizar escolha</h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin:4px 0 10px;">
-        Confira seus números e escolha se vai dar o produto ou fazer um Pix.
-      </p>
-
-      <div id="compraResumo"></div>
+      <div id="compraResumo" style="margin-top:10px;"></div>
 
       <label for="buyerName">Nome completo *</label>
       <input id="buyerName" type="text" placeholder="Ex: Maria Clara Silva" />
 
       <label for="buyerPhone">WhatsApp (com DDD) *</label>
-      <input id="buyerPhone" type="tel" placeholder="(21) 99999-9999" />
+      <input id="buyerPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="(21) 99999-9999" oninput="mascararTelefoneInput(this)" />
 
       <div class="choice-grid">
-        <div class="choice-btn active" id="optProduto" onclick="selecionarMetodo('produto')">
-          🎁 Vou dar<br>o produto
-        </div>
-        <div class="choice-btn" id="optPix" onclick="selecionarMetodo('pix')">
-          💸 Vou fazer<br>um Pix
-        </div>
+        <div class="choice-btn active" id="optProduto" onclick="selecionarMetodo('produto')">🎁 Vou dar<br>o produto</div>
+        <div class="choice-btn" id="optPix" onclick="selecionarMetodo('pix')">💸 Vou fazer<br>um Pix</div>
       </div>
 
       <div id="pixArea" class="pix-box hidden">
-        <div style="font-size:0.8rem;font-weight:700;color:var(--pink-deep);">Chave Pix (substitua depois)</div>
-        <input id="pixKeyInput" readonly value="CHAVE-PIX-AQUI@EMAIL.COM" style="text-align:center;margin:8px 0;font-weight:700;" />
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);">VALOR TOTAL A TRANSFERIR NO PIX</div>
+        <div id="pixTotalValor" class="pix-total-highlight">R$ 0,00</div>
+
+        <div style="font-size:0.8rem;font-weight:700;color:var(--pink-deep);">Chave Pix (ajuste depois)</div>
+        <input id="pixKeyInput" readonly value="CHAVE-PIX-AQUI@EMAIL.COM" style="text-align:center;margin:6px 0;" />
         <button type="button" class="btn btn-soft btn-sm" onclick="copiarChavePix()">Copiar chave Pix</button>
 
         <div style="margin-top:12px;text-align:left;">
           <label for="comprovanteFile" style="margin-top:0;">Anexar comprovante (opcional)</label>
-          <input id="comprovanteFile" type="file" accept="image/*,.pdf" onchange="lerComprovante(event)" style="font-size:0.78rem;padding:8px;" />
-          <div id="comprovantePreview" style="font-size:0.74rem;color:var(--ok);font-weight:700;margin-top:4px;"></div>
+          <input id="comprovanteFile" type="file" accept="image/*,.pdf" onchange="lerComprovanteCompra(event)" style="font-size:0.78rem;padding:8px;" />
+          <div id="comprovantePreview" style="font-size:0.75rem;color:var(--ok);font-weight:700;margin-top:4px;"></div>
         </div>
         <p style="font-size:0.74rem;color:var(--muted);margin:8px 0 0;">
-          Ao fechar ou concluir esta tela, seus números já ficarão automaticamente reservados no seu nome.
+          Ao fechar ou concluir esta tela, seus números ficam automaticamente reservados no seu nome.
         </p>
       </div>
 
@@ -731,13 +523,11 @@
     </div>
   </div>
 
-  <!-- MODAL DE TROCA DE NÚMERO -->
+  <!-- MODAL TROCA -->
   <div id="modalTroca" class="modal-backdrop hidden" onclick="if(event.target===this) fecharModalTroca()">
     <div class="modal-card">
       <h2 style="color:var(--pink-deep);">Trocar número <span id="trocaAntigo"></span></h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin:4px 0 10px;">
-        Escolha um número disponível abaixo para substituir o atual.
-      </p>
+      <label for="trocaSelect">Escolha um número disponível</label>
       <select id="trocaSelect"></select>
       <div style="display:flex;gap:8px;margin-top:14px;">
         <button class="btn btn-soft" style="flex:1;" onclick="fecharModalTroca()">Cancelar</button>
@@ -746,10 +536,10 @@
     </div>
   </div>
 
-  <!-- MODAL DE COMPROVANTE ADM -->
+  <!-- MODAL COMPROVANTE -->
   <div id="modalComprovante" class="modal-backdrop hidden" onclick="if(event.target===this) this.classList.add('hidden')">
     <div class="modal-card" style="text-align:center;">
-      <h2 style="color:var(--pink-deep);margin-bottom:10px;">Comprovante anexado</h2>
+      <h2 style="color:var(--pink-deep);margin-bottom:10px;">Comprovante Pix</h2>
       <div id="comprovanteViewer"></div>
       <button class="btn btn-soft btn-block" style="margin-top:14px;" onclick="document.getElementById('modalComprovante').classList.add('hidden')">Fechar</button>
     </div>
@@ -758,120 +548,87 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // =========================================================================
-    // CONFIGURAÇÕES PRINCIPAIS (EDITE AQUI QUANDO PRECISAR)
-    // =========================================================================
     const CONFIG = {
       totalNumeros: 200,
-      chavePix: "CHAVE-PIX-AQUI@EMAIL.COM", // <- substitua pela chave real depois
+      chavePix: "CHAVE-PIX-AQUI@EMAIL.COM",
       admUser: "admin",
       admPass: "chloe2027",
-      storageKey: "rifa_chloe_dados_v1"
+      storageKey: "rifa_chloe_dados_v2"
     };
 
-    // Faixas conforme proporção: 5% RN (10), 30% PP (60), 40% M (80), 25% G (50)
+    // Fotos reais com fallback suave para arte local
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'>
+        <rect width='160' height='120' rx='16' fill='#ffe6f0'/>
+        <circle cx='80' cy='60' r='34' fill='#f48fb1' opacity='0.45'/>
+        <text x='80' y='67' text-anchor='middle' font-family='sans-serif' font-size='22' fill='#8f2d52'>Chloe</text>
+      </svg>`
+    );
+
     const CATEGORIAS = [
       {
-        id: "rn",
-        de: 1,
-        ate: 10,
+        id: "rn", de: 1, ate: 10, curto: "RN", valor: 40,
         titulo: "Fralda RN + Pomada",
-        curto: "RN",
-        valor: 40,
-        cor: "#ffe3ec",
         marcas: "Pampers, Babysec ou Huggies",
-        svg: `<svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-          <rect x="6" y="12" width="28" height="20" rx="6" fill="#ffd1e1" stroke="#d96b90" stroke-width="2"/>
-          <path d="M12 18h16M16 24h8" stroke="#9c3d5d" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="31" cy="10" r="5" fill="#fff3c4" stroke="#d9a760" stroke-width="1.5"/>
-        </svg>`
+        foto: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=300&q=70"
       },
       {
-        id: "pp",
-        de: 11,
-        ate: 70,
+        id: "pp", de: 11, ate: 70, curto: "PP", valor: 45,
         titulo: "Fralda PP + Pomada",
-        curto: "PP",
-        valor: 45,
-        cor: "#ffebf1",
         marcas: "Pampers, Babysec ou Huggies",
-        svg: `<svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-          <rect x="5" y="11" width="24" height="21" rx="6" fill="#ffc2d6" stroke="#d96b90" stroke-width="2"/>
-          <rect x="27" y="14" width="8" height="16" rx="3" fill="#fff3c4" stroke="#d9a760" stroke-width="1.8"/>
-          <circle cx="17" cy="21" r="4" fill="#fff" opacity="0.8"/>
-        </svg>`
+        foto: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=300&q=70"
       },
       {
-        id: "m",
-        de: 71,
-        ate: 150,
+        id: "m", de: 71, ate: 150, curto: "M", valor: 55,
         titulo: "Fralda M + Lenço umedecido",
-        curto: "M",
-        valor: 55,
-        cor: "#f8e8f5",
         marcas: "Pampers, Babysec ou Huggies",
-        svg: `<svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-          <rect x="4" y="12" width="22" height="20" rx="5" fill="#f7b7cd" stroke="#9c3d5d" stroke-width="2"/>
-          <rect x="22" y="18" width="14" height="12" rx="3" fill="#e8f7ef" stroke="#2e8b57" stroke-width="1.8"/>
-          <path d="M26 18c0-3 6-3 6 0" stroke="#2e8b57" stroke-width="1.8"/>
-        </svg>`
+        foto: "https://images.unsplash.com/photo-1584839404042-830672411e87?auto=format&fit=crop&w=300&q=70"
       },
       {
-        id: "g",
-        de: 151,
-        ate: 200,
+        id: "g", de: 151, ate: 200, curto: "G", valor: 60,
         titulo: "Fralda G + Sabonete líquido",
-        curto: "G",
-        valor: 60,
-        cor: "#fff2e6",
         marcas: "Pampers, Babysec ou Huggies",
-        svg: `<svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-          <rect x="5" y="13" width="21" height="19" rx="5" fill="#f497b6" stroke="#9c3d5d" stroke-width="2"/>
-          <rect x="28" y="13" width="8" height="19" rx="3" fill="#e3f2fd" stroke="#5b9bd5" stroke-width="1.8"/>
-          <path d="M30 13V9h4v4" stroke="#5b9bd5" stroke-width="1.8"/>
-        </svg>`
+        foto: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=300&q=70"
       }
     ];
 
-    function getCategoria(num) {
-      return CATEGORIAS.find(c => num >= c.de && num <= c.ate) || CATEGORIAS[0];
+    function getCategoria(n) { return CATEGORIAS.find(c => n >= c.de && n <= c.ate) || CATEGORIAS[0]; }
+    function onlyDigits(s) { return (s || "").replace(/\D/g, ""); }
+    function formatarMoeda(v) { return `R$ ${Number(v).toFixed(2).replace(".", ",")}`; }
+
+    function mascararTelefoneInput(input) {
+      let d = onlyDigits(input.value).slice(0, 11);
+      if (d.length <= 2) input.value = d ? `(${d}` : "";
+      else if (d.length <= 6) input.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      else if (d.length <= 10) input.value = `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      else input.value = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
     }
 
-    function onlyDigits(str) {
-      return (str || "").replace(/\D/g, "");
+    function celularValido(tel) {
+      const d = onlyDigits(tel);
+      return d.length === 11 && d[2] === "9";
     }
 
-    function formatarMoeda(v) {
-      return `R$ ${Number(v).toFixed(2).replace(".", ",")}`;
-    }
-
-    // Estado salvo no navegador
-    let registros = carregarDados(); // { [numero]: { nome, telefone, metodo, pago, comprovante, data } }
+    let registros = carregarDados(); // { [num]: { nome, telefone, metodo, pixPago, produtoEntregue, comprovante } }
     let selecionados = new Set();
     let filtroCategoria = "todos";
     let metodoEscolhido = "produto";
-    let comprovanteAtual = null;
+    let comprovanteCompra = null;
     let trocaInfo = null;
     let admLogado = false;
 
     function carregarDados() {
-      try {
-        return JSON.parse(localStorage.getItem(CONFIG.storageKey) || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(CONFIG.storageKey) || "{}"); }
+      catch { return {}; }
     }
-
-    function salvarDados() {
-      localStorage.setItem(CONFIG.storageKey, JSON.stringify(registros));
-    }
+    function salvarDados() { localStorage.setItem(CONFIG.storageKey, JSON.stringify(registros)); }
 
     function mostrarToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
     function trocarAba(aba, btn) {
@@ -879,20 +636,15 @@
       document.getElementById(`aba-${aba}`).classList.remove("hidden");
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-
-      const bar = document.getElementById("cartBar");
-      if (aba === "numeros" && selecionados.size > 0) bar.classList.remove("hidden");
-      else bar.classList.add("hidden");
-
+      document.getElementById("cartBar").classList.toggle("hidden", !(aba === "numeros" && selecionados.size > 0));
       if (aba === "sorteio") renderSorteio();
       if (aba === "adm" && admLogado) renderAdm();
     }
 
     function renderTiers() {
-      const el = document.getElementById("tiersGrid");
-      el.innerHTML = CATEGORIAS.map(c => `
+      document.getElementById("tiersGrid").innerHTML = CATEGORIAS.map(c => `
         <div class="tier-card ${filtroCategoria === c.id ? "active" : ""}" onclick="filtrarCategoria('${c.id}')">
-          <div class="tier-art" style="background:${c.cor};">${c.svg}</div>
+          <img class="tier-photo" src="${c.foto}" alt="${c.titulo}" onerror="this.src='${FALLBACK_IMG}'" />
           <div class="tier-info">
             <strong>${c.titulo}</strong>
             Nº ${c.de}–${c.ate} • ${formatarMoeda(c.valor)}
@@ -908,35 +660,29 @@
     }
 
     function renderNumbers() {
-      const grid = document.getElementById("numbersGrid");
       let html = "";
       for (let i = 1; i <= CONFIG.totalNumeros; i++) {
-        const cat = getCategoria(i);
-        if (filtroCategoria !== "todos" && cat.id !== filtroCategoria) continue;
-
-        const reg = registros[i];
-        let cls = "num-btn";
-        let sub = `${cat.curto}`;
-        if (reg) {
-          cls += reg.pago ? " paid" : " reserved";
-          sub = reg.pago ? "Pago" : "Res.";
-        } else if (selecionados.has(i)) {
-          cls += " selected";
-        }
+        const c = getCategoria(i);
+        if (filtroCategoria !== "todos" && c.id !== filtroCategoria) continue;
+        const indisponivel = !!registros[i];
+        const sel = selecionados.has(i);
+        const cls = indisponivel ? "num-btn unavailable" : (sel ? "num-btn selected" : "num-btn");
+        const sub = indisponivel ? "Indisp." : `${c.curto} • ${formatarMoeda(c.valor)}`;
 
         html += `
-          <button type="button" class="${cls}" onclick="toggleNumero(${i})" aria-label="Número ${i}">
+          <button type="button" class="${cls}" onclick="toggleNumero(${i})">
+            <img class="num-thumb" src="${c.foto}" alt="${c.titulo}" onerror="this.src='${FALLBACK_IMG}'" />
             <span class="n">${String(i).padStart(3, "0")}</span>
             <span class="sub">${sub}</span>
           </button>`;
       }
-      grid.innerHTML = html;
-      atualizarBarraCarrinho();
+      document.getElementById("numbersGrid").innerHTML = html;
+      atualizarBarra();
     }
 
     function toggleNumero(n) {
       if (registros[n]) {
-        mostrarToast(`O número ${String(n).padStart(3, "0")} já foi escolhido por ${registros[n].nome.split(" ")[0]}.`);
+        mostrarToast(`O número ${String(n).padStart(3, "0")} está indisponível.`);
         return;
       }
       if (selecionados.has(n)) selecionados.delete(n);
@@ -944,25 +690,26 @@
       renderNumbers();
     }
 
-    function atualizarBarraCarrinho() {
-      const bar = document.getElementById("cartBar");
-      const qtd = selecionados.size;
-      if (qtd === 0) {
-        bar.classList.add("hidden");
-        return;
-      }
+    function calcularTotalSelecionados() {
       let total = 0;
       selecionados.forEach(n => total += getCategoria(n).valor);
+      return total;
+    }
+
+    function atualizarBarra() {
+      const bar = document.getElementById("cartBar");
+      const qtd = selecionados.size;
+      if (!qtd) { bar.classList.add("hidden"); return; }
       document.getElementById("cartCount").textContent = `${qtd} ${qtd === 1 ? "número" : "números"}`;
-      document.getElementById("cartTotal").textContent = `Total Pix: ${formatarMoeda(total)}`;
+      document.getElementById("cartTotal").textContent = `Total Pix: ${formatarMoeda(calcularTotalSelecionados())}`;
       bar.classList.remove("hidden");
     }
 
-    // Modal compra
     function abrirModalCompra() {
-      if (selecionados.size === 0) return;
+      if (!selecionados.size) return;
       document.getElementById("pixKeyInput").value = CONFIG.chavePix;
-      comprovanteAtual = null;
+      document.getElementById("pixTotalValor").textContent = formatarMoeda(calcularTotalSelecionados());
+      comprovanteCompra = null;
       document.getElementById("comprovanteFile").value = "";
       document.getElementById("comprovantePreview").textContent = "";
 
@@ -970,12 +717,9 @@
       document.getElementById("compraResumo").innerHTML = lista.map(n => {
         const c = getCategoria(n);
         return `
-          <div class="summary-item">
-            <div class="tier-art" style="width:36px;height:36px;background:${c.cor};">${c.svg}</div>
-            <div>
-              <strong>Nº ${String(n).padStart(3, "0")} — ${c.titulo}</strong><br>
-              <span style="color:var(--muted);">Ou ${formatarMoeda(c.valor)} no Pix</span>
-            </div>
+          <div style="display:flex;align-items:center;gap:10px;background:#fff8fa;border:1px solid var(--border);border-radius:14px;padding:8px;margin-bottom:6px;font-size:0.82rem;">
+            <img src="${c.foto}" alt="${c.titulo}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;" onerror="this.src='${FALLBACK_IMG}'" />
+            <div><strong>Nº ${String(n).padStart(3, "0")} — ${c.titulo}</strong><br><span style="color:var(--muted);">Pix: ${formatarMoeda(c.valor)}</span></div>
           </div>`;
       }).join("");
 
@@ -984,11 +728,10 @@
     }
 
     function fecharModalCompra() {
-      // Regra: se a tela da chave Pix apareceu e a pessoa fechou, registra se tiver nome e whatsapp
       if (metodoEscolhido === "pix") {
         const nome = document.getElementById("buyerName").value.trim();
-        const tel = onlyDigits(document.getElementById("buyerPhone").value);
-        if (nome && tel.length >= 10 && selecionados.size > 0) {
+        const tel = document.getElementById("buyerPhone").value;
+        if (nome && celularValido(tel) && selecionados.size > 0) {
           registrarEscolha("pix");
         }
       }
@@ -1000,8 +743,7 @@
       document.getElementById("optProduto").classList.toggle("active", m === "produto");
       document.getElementById("optPix").classList.toggle("active", m === "pix");
       document.getElementById("pixArea").classList.toggle("hidden", m !== "pix");
-      document.getElementById("btnConfirmarCompra").textContent =
-        m === "pix" ? "Concluir e reservar" : "Confirmar produto";
+      document.getElementById("btnConfirmarCompra").textContent = m === "pix" ? "Concluir e reservar" : "Confirmar produto";
     }
 
     function copiarChavePix() {
@@ -1011,22 +753,22 @@
       mostrarToast("Chave Pix copiada!");
     }
 
-    function lerComprovante(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        comprovanteAtual = { nome: file.name, tipo: file.type, dataUrl: reader.result };
-        document.getElementById("comprovantePreview").textContent = `Anexado: ${file.name}`;
+    function lerComprovanteCompra(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        comprovanteCompra = { nome: f.name, tipo: f.type, dataUrl: r.result };
+        document.getElementById("comprovantePreview").textContent = `Comprovante anexado: ${f.name}`;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
     }
 
     function confirmarCompra() {
       const nome = document.getElementById("buyerName").value.trim();
-      const tel = onlyDigits(document.getElementById("buyerPhone").value);
+      const tel = document.getElementById("buyerPhone").value;
       if (!nome) { mostrarToast("Informe seu nome completo."); return; }
-      if (tel.length < 10) { mostrarToast("Informe um número de WhatsApp válido com DDD."); return; }
+      if (!celularValido(tel)) { mostrarToast("Digite um celular válido com DDD: (XX) 9XXXX-XXXX."); return; }
       registrarEscolha(metodoEscolhido);
       document.getElementById("modalCompra").classList.add("hidden");
     }
@@ -1043,9 +785,9 @@
             nome,
             telefone: tel,
             metodo,
-            pago: false,
-            comprovante: metodo === "pix" ? comprovanteAtual : null,
-            data: new Date().toISOString()
+            pixPago: false,
+            produtoEntregue: false,
+            comprovante: metodo === "pix" ? comprovanteCompra : null
           };
         }
       });
@@ -1055,47 +797,66 @@
       document.getElementById("buyerName").value = "";
       document.getElementById("buyerPhone").value = "";
       renderNumbers();
-      mostrarToast(`Pronto! ${lista.length} ${lista.length === 1 ? "número reservado" : "números reservados"} para ${nome.split(" ")[0]}.`);
+      mostrarToast(`${lista.length} ${lista.length === 1 ? "número reservado" : "números reservados"} para ${nome.split(" ")[0]}!`);
     }
 
-    // Consulta & troca
+    // Consulta + anexar comprovante + trocar número
     function consultarPorTelefone() {
-      const tel = onlyDigits(document.getElementById("consultaPhone").value);
-      const out = document.getElementById("consultaResultado");
-      if (tel.length < 10) {
-        mostrarToast("Digite um WhatsApp válido com DDD.");
+      const telInput = document.getElementById("consultaPhone").value;
+      if (!celularValido(telInput)) {
+        mostrarToast("Digite um celular válido com DDD: (XX) 9XXXX-XXXX.");
         return;
       }
-
-      const meus = Object.entries(registros)
-        .filter(([, r]) => r.telefone === tel)
-        .sort((a, b) => Number(a[0]) - Number(b[0]));
+      const tel = onlyDigits(telInput);
+      const meus = Object.entries(registros).filter(([, r]) => r.telefone === tel).sort((a, b) => Number(a[0]) - Number(b[0]));
+      const out = document.getElementById("consultaResultado");
 
       if (!meus.length) {
-        out.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Nenhum número encontrado para esse WhatsApp.</p></div>`;
+        out.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Nenhum número encontrado para esse celular.</p></div>`;
         return;
       }
 
       out.innerHTML = meus.map(([num, r]) => {
         const c = getCategoria(Number(num));
+        const apto = r.pixPago || r.produtoEntregue;
         return `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong>Nº ${String(num).padStart(3, "0")} — ${c.titulo}</strong>
-              <span class="status-tag ${r.pago ? "status-pago" : "status-pendente"}">${r.pago ? "Pago / Confirmado" : "Aguardando"}</span>
+              <span class="status-tag ${apto ? "status-ok" : "status-warn"}">${apto ? "Confirmado" : "Aguardando confirmação"}</span>
             </div>
             <div style="font-size:0.82rem;color:var(--muted);margin:6px 0;">
-              ${r.metodo === "pix" ? `Opção: Pix (${formatarMoeda(c.valor)})` : `Opção: Produto (${c.marcas})`}
+              ${r.metodo === "pix" ? `Opção Pix (${formatarMoeda(c.valor)})` : `Opção Produto (${c.marcas})`}
+              ${r.comprovante ? ` • Comprovante: ${r.comprovante.nome}` : ""}
             </div>
-            ${!r.pago ? `<button class="btn btn-soft btn-sm" onclick="abrirModalTroca(${num}, '${tel}')">Trocar este número</button>` : ""}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              ${r.metodo === "pix" ? `
+                <label class="btn btn-soft btn-sm" style="margin:0;cursor:pointer;">
+                  📎 ${r.comprovante ? "Trocar comprovante" : "Anexar comprovante"}
+                  <input type="file" accept="image/*,.pdf" style="display:none;" onchange="anexarComprovanteConsulta(event, ${num})" />
+                </label>` : ""}
+              ${!apto ? `<button class="btn btn-soft btn-sm" onclick="abrirModalTroca(${num})">Trocar número</button>` : ""}
+            </div>
           </div>`;
       }).join("");
     }
 
-    function abrirModalTroca(numAntigo, tel) {
-      trocaInfo = { numAntigo, tel };
+    function anexarComprovanteConsulta(e, num) {
+      const f = e.target.files?.[0];
+      if (!f || !registros[num]) return;
+      const r = new FileReader();
+      r.onload = () => {
+        registros[num].comprovante = { nome: f.name, tipo: f.type, dataUrl: r.result };
+        salvarDados();
+        consultarPorTelefone();
+        mostrarToast(`Comprovante anexado ao Nº ${String(num).padStart(3, "0")}!`);
+      };
+      r.readAsDataURL(f);
+    }
+
+    function abrirModalTroca(numAntigo) {
+      trocaInfo = numAntigo;
       document.getElementById("trocaAntigo").textContent = String(numAntigo).padStart(3, "0");
-      const sel = document.getElementById("trocaSelect");
       let opts = "";
       for (let i = 1; i <= CONFIG.totalNumeros; i++) {
         if (!registros[i]) {
@@ -1103,7 +864,7 @@
           opts += `<option value="${i}">Nº ${String(i).padStart(3, "0")} — ${c.titulo} (${formatarMoeda(c.valor)})</option>`;
         }
       }
-      sel.innerHTML = opts;
+      document.getElementById("trocaSelect").innerHTML = opts;
       document.getElementById("modalTroca").classList.remove("hidden");
     }
 
@@ -1113,81 +874,71 @@
     }
 
     function confirmarTroca() {
-      if (!trocaInfo) return;
       const novo = Number(document.getElementById("trocaSelect").value);
-      if (registros[novo]) { mostrarToast("Esse número já foi pego!"); return; }
-
-      registros[novo] = { ...registros[trocaInfo.numAntigo] };
-      delete registros[trocaInfo.numAntigo];
+      if (!trocaInfo || registros[novo]) return;
+      registros[novo] = { ...registros[trocaInfo] };
+      delete registros[trocaInfo];
       salvarDados();
       fecharModalTroca();
       renderNumbers();
       consultarPorTelefone();
-      mostrarToast(`Número trocado para ${String(novo).padStart(3, "0")}!`);
+      mostrarToast(`Número alterado para ${String(novo).padStart(3, "0")}!`);
     }
 
-    // Sorteio (10s de animação)
+    // Sorteio (considera Pix pago OU produto entregue)
+    function ehAptoSorteio(r) { return !!(r?.pixPago || r?.produtoEntregue); }
+
     function renderSorteio() {
-      const pagos = Object.entries(registros)
-        .filter(([, r]) => r.pago)
+      const aptos = Object.entries(registros)
+        .filter(([, r]) => ehAptoSorteio(r))
         .map(([n, r]) => ({ num: Number(n), ...r }))
         .sort((a, b) => a.num - b.num);
 
-      document.getElementById("qtdPagos").textContent = pagos.length;
-      document.getElementById("paidChips").innerHTML = pagos.length
-        ? pagos.map(p => `<span class="chip">Nº ${String(p.num).padStart(3, "0")} • ${p.nome.split(" ")[0]}</span>`).join("")
-        : `<span style="font-size:0.82rem;color:var(--muted);">Nenhum número marcado como pago ainda.</span>`;
+      document.getElementById("qtdPagos").textContent = aptos.length;
+      document.getElementById("paidChips").innerHTML = aptos.length
+        ? aptos.map(p => `<span class="chip">Nº ${String(p.num).padStart(3, "0")} • ${p.nome.split(" ")[0]}</span>`).join("")
+        : `<span style="font-size:0.82rem;color:var(--muted);">Nenhum número pago ou entregue ainda.</span>`;
     }
 
     function realizarSorteio() {
-      const pagos = Object.entries(registros)
-        .filter(([, r]) => r.pago)
+      const aptos = Object.entries(registros)
+        .filter(([, r]) => ehAptoSorteio(r))
         .map(([n, r]) => ({ num: Number(n), ...r }));
-
-      if (!pagos.length) {
-        mostrarToast("Não há números pagos para sortear ainda.");
-        return;
-      }
+      if (!aptos.length) { mostrarToast("Não há números aptos para o sorteio."); return; }
 
       const btn = document.getElementById("btnSortear");
       const numEl = document.getElementById("drawNumber");
       const infoEl = document.getElementById("drawWinnerInfo");
-
       btn.disabled = true;
       numEl.classList.add("spinning");
-      infoEl.textContent = "Sorteando entre os números pagos...";
+      infoEl.textContent = "Sorteando entre os números confirmados...";
 
       const start = Date.now();
-      const duracao = 10000; // 10 segundos
-      const interval = setInterval(() => {
-        const rand = pagos[Math.floor(Math.random() * pagos.length)];
-        numEl.textContent = String(rand.num).padStart(3, "0");
-
-        if (Date.now() - start >= duracao) {
-          clearInterval(interval);
-          const vencedor = pagos[Math.floor(Math.random() * pagos.length)];
+      const timer = setInterval(() => {
+        const pick = aptos[Math.floor(Math.random() * aptos.length)];
+        numEl.textContent = String(pick.num).padStart(3, "0");
+        if (Date.now() - start >= 10000) {
+          clearInterval(timer);
+          const vencedor = aptos[Math.floor(Math.random() * aptos.length)];
           numEl.classList.remove("spinning");
           numEl.textContent = `🏆 ${String(vencedor.num).padStart(3, "0")}`;
-          infoEl.textContent = `Parabéns, ${vencedor.nome}! Prêmio de R$ 150,00!`;
+          infoEl.textContent = `Vencedor(a): ${vencedor.nome} • Prêmio R$ 150,00!`;
           btn.disabled = false;
         }
       }, 90);
     }
 
-    // Admin
+    // ADM
     function loginAdm() {
-      const u = document.getElementById("admUser").value.trim();
-      const p = document.getElementById("admPass").value;
-      if (u === CONFIG.admUser && p === CONFIG.admPass) {
+      if (document.getElementById("admUser").value.trim() === CONFIG.admUser && document.getElementById("admPass").value === CONFIG.admPass) {
         admLogado = true;
         document.getElementById("admLoginCard").classList.add("hidden");
         document.getElementById("admPanel").classList.remove("hidden");
         renderAdm();
       } else {
-        mostrarToast("Usuário ou senha incorretos.");
+        mostrarToast("Usuário ou senha inválidos.");
       }
     }
-
     function logoutAdm() {
       admLogado = false;
       document.getElementById("admPanel").classList.add("hidden");
@@ -1196,58 +947,78 @@
 
     function renderAdm() {
       const entries = Object.entries(registros).sort((a, b) => Number(a[0]) - Number(b[0]));
-      const pagos = entries.filter(([, r]) => r.pago).length;
-      document.getElementById("admStats").textContent =
-        `${entries.length} reservados • ${pagos} pagos • ${CONFIG.totalNumeros - entries.length} livres`;
+      let totalPix = 0;
+      let aptos = 0;
+      const counts = { rn: 0, pp: 0, m: 0, g: 0 };
+
+      entries.forEach(([num, r]) => {
+        const c = getCategoria(Number(num));
+        if (r.pixPago) totalPix += c.valor;
+        if (ehAptoSorteio(r)) aptos++;
+        if (r.produtoEntregue) counts[c.id]++;
+      });
+
+      document.getElementById("admTotalPix").textContent = formatarMoeda(totalPix);
+      document.getElementById("admAptos").textContent = aptos;
+      document.getElementById("admCombos").innerHTML = CATEGORIAS.map(c =>
+        `<div class="combo-pill">${c.titulo}: <strong>${counts[c.id]}</strong></div>`
+      ).join("");
 
       const lista = document.getElementById("admLista");
       if (!entries.length) {
-        lista.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Nenhum número reservado ainda.</p></div>`;
+        lista.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Nenhuma reserva registrada ainda.</p></div>`;
         return;
       }
 
       lista.innerHTML = entries.map(([num, r]) => {
         const c = getCategoria(Number(num));
-        const waMsg = encodeURIComponent(`Olá ${r.nome.split(" ")[0]}! Sobre a rifa do Chá de Bebê da Chloe, número ${String(num).padStart(3, "0")} (${c.titulo}).`);
-        const waLink = `https://wa.me/55${r.telefone}?text=${waMsg}`;
+        const pendComprovante = r.metodo === "pix" && !r.comprovante;
+        const waMsg = encodeURIComponent(`Olá ${r.nome.split(" ")[0]}! Sobre a rifa da Chloe, número ${String(num).padStart(3, "0")} (${c.titulo}).`);
+        const waHref = `https://wa.me/55${r.telefone}?text=${waMsg}`;
+
         return `
           <div class="adm-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
               <strong>Nº ${String(num).padStart(3, "0")} — ${r.nome}</strong>
-              <span class="status-tag ${r.pago ? "status-pago" : "status-pendente"}">${r.pago ? "PAGO" : "PENDENTE"}</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                ${r.pixPago ? `<span class="status-tag status-ok">Pix pago</span>` : ""}
+                ${r.produtoEntregue ? `<span class="status-tag status-ok">Produto entregue</span>` : ""}
+                ${pendComprovante ? `<span class="status-tag status-err">Comprovante pendente</span>` : ""}
+                ${!r.pixPago && !r.produtoEntregue && !pendComprovante ? `<span class="status-tag status-warn">Aguardando</span>` : ""}
+              </div>
             </div>
-            <div style="font-size:0.8rem;color:var(--muted);margin:4px 0 8px;">
+            <div style="font-size:0.8rem;color:var(--muted);margin:5px 0 8px;">
               ${c.titulo} • ${r.metodo === "pix" ? `Pix (${formatarMoeda(c.valor)})` : "Produto"} • Tel: ${r.telefone}
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn ${r.pago ? "btn-soft" : "btn-ok"} btn-sm" onclick="togglePago(${num})">
-                ${r.pago ? "Desmarcar pago" : "Confirmar pagamento"}
+              <button class="btn ${r.pixPago ? "btn-soft" : "btn-ok"} btn-sm" onclick="toggleFlag(${num}, 'pixPago')">
+                ${r.pixPago ? "Desmarcar Pix" : "Confirmar Pix"}
               </button>
-              <a class="btn btn-wa btn-sm" href="${waLink}" target="_blank" style="text-decoration:none;">WhatsApp</a>
+              <button class="btn ${r.produtoEntregue ? "btn-soft" : "btn-ok"} btn-sm" onclick="toggleFlag(${num}, 'produtoEntregue')">
+                ${r.produtoEntregue ? "Desmarcar entrega" : "Produto entregue"}
+              </button>
+              <a class="btn btn-wa btn-sm" href="${waHref}" target="_blank" style="text-decoration:none;">WhatsApp</a>
               ${r.comprovante ? `<button class="btn btn-soft btn-sm" onclick="verComprovante(${num})">Ver comprovante</button>` : ""}
             </div>
           </div>`;
       }).join("");
     }
 
-    function togglePago(num) {
+    function toggleFlag(num, campo) {
       if (!registros[num]) return;
-      registros[num].pago = !registros[num].pago;
+      registros[num][campo] = !registros[num][campo];
       salvarDados();
-      renderNumbers();
       renderAdm();
-      mostrarToast(registros[num].pago ? `Nº ${String(num).padStart(3, "0")} confirmado como PAGO!` : "Marcado como pendente.");
+      mostrarToast(`Nº ${String(num).padStart(3, "0")} atualizado!`);
     }
 
     function verComprovante(num) {
       const comp = registros[num]?.comprovante;
       if (!comp) return;
       const viewer = document.getElementById("comprovanteViewer");
-      if (comp.tipo?.startsWith("image/")) {
-        viewer.innerHTML = `<img src="${comp.dataUrl}" style="max-width:100%;border-radius:14px;" alt="Comprovante" />`;
-      } else {
-        viewer.innerHTML = `<p style="font-size:0.86rem;">Arquivo: <strong>${comp.nome}</strong></p><a class="btn btn-primary btn-sm" href="${comp.dataUrl}" download="${comp.nome}">Baixar comprovante</a>`;
-      }
+      viewer.innerHTML = comp.tipo?.startsWith("image/")
+        ? `<img src="${comp.dataUrl}" style="max-width:100%;border-radius:14px;" alt="Comprovante" />`
+        : `<p>Arquivo: <strong>${comp.nome}</strong></p><a class="btn btn-primary btn-sm" href="${comp.dataUrl}" download="${comp.nome}">Baixar comprovante</a>`;
       document.getElementById("modalComprovante").classList.remove("hidden");
     }
 
